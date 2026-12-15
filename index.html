@@ -1,332 +1,224 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="OpenRSE 是自动化推荐算法研究框架：在固定评测协议下提出、实现和验证改进，并记录实验依据。">
-    <meta name="theme-color" content="#faf8f5">
-    <link rel="canonical" href="https://openrse.github.io/">
-    <link rel="icon" type="image/svg+xml" href="assets/logo/openrse_fox.svg">
-    <title>OpenRSE · 自动化推荐算法研究</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #4d2f34;
-        --muted: #68575b;
-        --accent: #d1582c;
-        --paper: #faf8f5;
-        --line: #e8dedb;
-      }
-
-      * { box-sizing: border-box; }
-
-      html { scroll-behavior: smooth; }
-
-      body {
-        margin: 0;
-        color: var(--ink);
-        background: var(--paper);
-        font-family: "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a { color: inherit; }
-
-      .topbar,
-      .content,
-      .footer-inner {
-        width: min(100% - 48px, 1120px);
-        margin-inline: auto;
-      }
-
-      .topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 76px;
-        gap: 24px;
-      }
-
-      .home-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: -.02em;
-        text-decoration: none;
-      }
-
-      .home-link img { width: 34px; height: 34px; }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-        font-size: 14px;
-        font-weight: 600;
-      }
-
-      .nav a { text-decoration: none; }
-      .nav a:hover, .nav a:focus-visible { color: var(--accent); }
-
-      .hero {
-        min-height: 620px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 78px 24px 96px;
-        text-align: center;
-      }
-
-      .eyebrow {
-        margin: 0 0 14px;
-        color: var(--accent);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(24px, 3.4vw, 36px);
-        font-weight: 650;
-        letter-spacing: -.035em;
-        line-height: 1.35;
-      }
-
-      .brand-lockup {
-        display: flex;
-        align-items: center;
-        gap: 2%;
-        width: min(100%, 760px);
-        margin: 34px auto 30px;
-      }
-
-      .brand-lockup .fox {
-        display: block;
-        width: 19%;
-        flex: 0 0 19%;
-        height: auto;
-      }
-
-      .brand-lockup .wordmark {
-        display: block;
-        width: 79%;
-        height: auto;
-      }
-
-      .hero-description {
-        max-width: 660px;
-        margin: 0;
-        color: var(--muted);
-        font-size: clamp(15px, 1.8vw, 18px);
-        line-height: 1.85;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-        margin-top: 30px;
-      }
-
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 46px;
-        padding: 0 22px;
-        border: 1px solid var(--ink);
-        border-radius: 10px;
-        font-size: 14px;
-        font-weight: 700;
-        text-decoration: none;
-        transition: transform .18s ease, background-color .18s ease;
-      }
-
-      .button:hover { transform: translateY(-2px); }
-      .button.primary { background: var(--ink); color: white; }
-      .button.primary:hover { background: #693e45; }
-      .button.secondary { background: transparent; }
-      .button.secondary:hover { background: #f0e9e5; }
-
-      .section {
-        padding: 78px 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .section-label {
-        margin: 0 0 12px;
-        color: var(--accent);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-      }
-
-      h2 {
-        margin: 0 0 14px;
-        font-size: clamp(26px, 3vw, 36px);
-        letter-spacing: -.03em;
-      }
-
-      .section-intro {
-        max-width: 690px;
-        margin: 0;
-        color: var(--muted);
-        font-size: 16px;
-        line-height: 1.8;
-      }
-
-      .steps {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-        margin-top: 32px;
-      }
-
-      .step {
-        min-height: 182px;
-        padding: 26px;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        background: white;
-      }
-
-      .step-number {
-        color: var(--accent);
-        font-size: 13px;
-        font-weight: 800;
-      }
-
-      .step h3 { margin: 22px 0 8px; font-size: 20px; }
-      .step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-
-      .task-list {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 28px;
-      }
-
-      .task-list span {
-        padding: 10px 16px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: white;
-        font-size: 14px;
-        font-weight: 700;
-      }
-
-      footer { border-top: 1px solid var(--line); }
-
-      .footer-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 30px 0;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .footer-inner a { color: var(--ink); text-decoration: none; }
-      .footer-inner a:hover { text-decoration: underline; }
-
-      @media (max-width: 640px) {
-        .topbar, .content, .footer-inner { width: min(100% - 36px, 1120px); }
-        .nav { gap: 14px; }
-        .nav a[href^="#"] { display: none; }
-        .hero { min-height: 560px; padding: 64px 18px 80px; }
-        .brand-lockup { margin: 30px auto 26px; }
-        .steps { grid-template-columns: 1fr; }
-        .step { min-height: 0; }
-        .footer-inner { align-items: flex-start; flex-direction: column; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html { scroll-behavior: auto; }
-        .button { transition: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="home-link" href="#top" aria-label="OpenRSE 首页">
-        <img src="assets/logo/openrse_fox.svg" alt="">
-        <span>OpenRSE</span>
-      </a>
-      <nav class="nav" aria-label="主导航">
-        <a href="#workflow">工作流</a>
-        <a href="#tasks">内置任务</a>
-        <a href="https://github.com/openrse/OpenRSE">GitHub ↗</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f5">
+  <meta name="description" content="OpenRSE 是构建、组合和评测推荐系统工程智能体的开源框架。探索双循环、13 个步骤与 28 种方法，导出配置并查看 6 个任务的公开验证结果。">
+  <link rel="canonical" href="https://openrse.github.io/">
+  <link rel="icon" href="assets/logo/openrse_fox.svg" type="image/svg+xml">
+  <title>OpenRSE · 推荐系统研究智能体</title>
+  <link rel="stylesheet" href="assets/main.css">
+  <link rel="stylesheet" href="assets/replay-viz.css">
+  <link rel="stylesheet" href="assets/evolution.css">
+  <link rel="stylesheet" href="assets/methods.css">
+  <link rel="stylesheet" href="assets/benchmark.css">
+  <link rel="stylesheet" href="assets/why.css">
+  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="stylesheet" href="assets/publication.css">
+</head>
+<body id="top">
+  <header class="mast">
+    <div class="wrap bar">
+      <a href="#top" class="home" aria-label="OpenRSE"><img src="assets/logo/openrse_fox.svg" alt="">OpenRSE</a>
+      <nav id="nav">
+        <a href="#replay" data-en="Replay">回放</a>
+        <a href="#why" data-en="Why">设计动机</a>
+        <a href="#evolution" data-en="Dual loop">双循环</a>
+        <a href="#workflow" data-en="Workflow">工作流</a>
+        <a href="#methods" data-en="Methods">方法库</a>
+        <a href="#playground" data-en="Playground">配置</a>
+        <a href="#benchmark" data-en="Results">实验结果</a>
+        <a href="#guide" data-en="Quickstart">接入指南</a>
+        <a href="#publication" data-en="Paper">论文</a>
       </nav>
-    </header>
-
-    <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
-        <p class="eyebrow">Autonomous research for recommender systems</p>
-        <h1 id="hero-title">接入你的推荐算法，进化交给 Agent</h1>
-        <div class="brand-lockup" role="img" aria-label="OpenRSE Logo">
-          <img class="fox" src="assets/logo/openrse_fox.svg" alt="">
-          <img class="wordmark" src="assets/logo/openrse_wordmark_brown.svg" alt="">
-        </div>
-        <p class="hero-description">
-          OpenRSE 在固定的数据与评测协议下运行基线，提出并实现改进，训练和评测候选，记录每一步实验依据。
-        </p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/openrse/OpenRSE">查看代码 ↗</a>
-          <a class="button secondary" href="#workflow">了解工作流 ↓</a>
-        </div>
-      </section>
-
-      <section class="section" id="workflow" aria-labelledby="workflow-title">
-        <div class="content">
-          <p class="section-label">How it works</p>
-          <h2 id="workflow-title">从想法到可核验的实验</h2>
-          <p class="section-intro">围绕现有推荐模型，OpenRSE 将研究拆分为提议、执行和自进化三个阶段，并保留代码、评测结果与反馈。</p>
-          <div class="steps">
-            <article class="step">
-              <span class="step-number">01 / PROPOSAL</span>
-              <h3>提出方案</h3>
-              <p>结合任务目标和已有证据，确定本轮要验证的改进。</p>
-            </article>
-            <article class="step">
-              <span class="step-number">02 / EXECUTION</span>
-              <h3>实现与评测</h3>
-              <p>修改代码、运行训练，并按固定协议评估候选。</p>
-            </article>
-            <article class="step">
-              <span class="step-number">03 / EVOLUTION</span>
-              <h3>利用反馈</h3>
-              <p>记录结果与经验，为下一轮研究提供依据。</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="tasks" aria-labelledby="tasks-title">
-        <div class="content">
-          <p class="section-label">Research tasks</p>
-          <h2 id="tasks-title">六项内置推荐任务</h2>
-          <p class="section-intro">覆盖序列推荐、点击预测、双场景推荐等研究场景。任务配置和执行说明见项目仓库。</p>
-          <div class="task-list" aria-label="内置任务列表">
-            <span>TIGER</span><span>HSTU</span><span>WuKong</span>
-            <span>RankMixer</span><span>IntSR</span><span>OneTrans</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <span>© OpenRSE · Automated research for recommender systems</span>
-        <a href="https://github.com/openrse/OpenRSE">在 GitHub 查看项目 ↗</a>
+      <div class="head-actions">
+        <button id="language" class="plain"></button>
+        <a href="https://github.com/openrse/OpenRSE" class="repo" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span>GitHub<span data-icon="external"></span></a>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-icon="menu"></button>
       </div>
-    </footer>
-  </body>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="tagline">
+      <div id="field" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="lockup" role="img" aria-label="OpenRSE">
+          <img src="assets/logo/openrse_fox.svg" alt="">
+          <img src="assets/logo/openrse_wordmark_brown.svg" alt="">
+        </div>
+        <h1 id="tagline" data-en="Build agents that improve recommenders">接入你的推荐算法，进化交给 Agent</h1>
+        <p data-en="Build and compare research agents across 6 tasks, 13 steps and 28 methods.">组合 28 种研究方法，在 6 个推荐任务上按统一协议比较智能体。</p>
+        <div class="hero-links">
+          <button type="button" id="hero-paper" class="pill hot" aria-haspopup="dialog" aria-controls="reader"><span data-icon="file"></span>Read the paper<span data-icon="external"></span></button>
+          <a class="pill night" href="https://github.com/openrse/OpenRSE" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span>GitHub</a>
+          <a class="pill hero-hf" href="https://huggingface.co/datasets/Ray0311/AutoRSE" target="_blank" rel="noopener noreferrer" title="AutoRSE · Ray0311/AutoRSE"><span aria-hidden="true">🤗</span>Hugging Face</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="replay" class="console" aria-labelledby="replayTitle">
+        <div class="console-head">
+          <h2 id="replayTitle"><span data-icon="activity"></span><span data-en="Research replay">研究回放</span></h2>
+          <div class="divider"></div>
+          <span class="dataset">HSTU <b>·</b> Amazon Beauty</span>
+          <button id="report" class="plain"><span data-icon="chart"></span><span data-en="Paper results">论文数据</span><span data-icon="external"></span></button>
+        </div>
+        <div class="player">
+          <div id="stages"></div>
+          <div id="display">
+            <div class="scene-meta"><button id="range-label" aria-controls="workflow"></button><span class="demo" data-en="Illustrative example">流程示例</span></div>
+            <div id="frame"></div>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="prev" data-icon="previous"></button>
+          <button id="play" class="hot round"></button>
+          <button id="next" data-icon="next"></button>
+          <div class="seek"><input id="seek" type="range" min="0" max="21" step="0.01" value="0" aria-label="Playback time"></div>
+          <span class="timer"><span id="now">00:00</span><span> / 00:21</span></span>
+          <button id="rate" class="rate">1×</button>
+          <button id="replay-again" data-icon="restart"></button>
+        </div>
+      </section>
+      <p class="caption" data-en="Simulated walkthrough using the HSTU task template. Open Paper results for measurements from the manuscript.">基于 HSTU 任务模板的演示。示例中的改动和曲线仅用于解释流程，实测结果见「论文数据」。</p>
+
+      <section id="why" class="chapter" aria-labelledby="why-title">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Why OpenRSE?</span>
+            <h2 id="why-title" data-en="How can we compare two strategies fairly?">怎么公平比较两种筛选方法？</h2>
+            <p data-en="Try changing the selector at step 04. Watch what happens when both strategies share the same input and evaluation protocol.">以第 04 步为例。切换对比方式，看看如何让两种筛选方法面对同一批提案，接受同一套评测。</p>
+          </div>
+        </div>
+        <div id="why-demo"></div>
+      </section>
+      <section id="evolution" class="chapter" aria-labelledby="evoTitle">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Dual-loop evolution</span>
+            <h2 id="evoTitle" data-en="What carries over to the next round?">一轮实验，两条进化路径</h2>
+            <p data-en="A higher validation score can change the baseline. Even a setback can guide the agent’s next proposal.">验证得分决定下一轮从哪个模型出发。即使候选模型表现回落，Agent 也能从实验中学习。</p>
+          </div>
+          <button id="evo-motion" class="pill"></button>
+        </div>
+        <div id="evo-board"></div>
+      </section>
+      <section id="workflow" class="chapter" aria-labelledby="flowTitle">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Interactive framework</span>
+            <h2 id="flowTitle" data-en="One research round in 13 steps">一轮研究，13 个步骤</h2>
+            <p data-en="Select a step to inspect its inputs, outputs and methods, or play a complete round.">选择步骤查看输入、输出和对应方法，或播放完整流程，追踪两条反馈路径。</p>
+          </div>
+          <div class="flow-controls">
+            <button id="flow-reset" class="reset" data-icon="restart" aria-label="Reset"></button>
+            <button id="flow-play" class="pill night"></button>
+          </div>
+        </div>
+        <div class="map">
+          <div id="phase-switch"></div>
+          <div id="lanes"></div>
+          <div id="feedback"></div>
+        </div>
+        <div class="inspector" id="inspector"></div>
+      </section>
+      <section id="methods" class="chapter" aria-labelledby="methodsTitle">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Method explorer</span>
+            <h2 id="methodsTitle" data-en="Explore 28 research methods">探索 28 种研究方法</h2>
+            <p data-en="Search by method, workflow step or paper. Inspect the implementation and try supported options in the playground.">按阶段、步骤或相关论文查找方法，查看配置写法，把可调整的方法带入配置实验。</p>
+          </div>
+        </div>
+        <div id="method-browser"></div>
+      </section>
+      <section id="playground" class="chapter" aria-labelledby="pgTitle">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Configuration playground</span>
+            <h2 id="pgTitle" data-en="Build your own agent">配置你的研究智能体</h2>
+            <p data-en="Choose a task and swap methods. Export a complete YAML configuration to run with OpenRSE.">选择任务，替换研究方法，实时生成可下载的 OpenRSE 配置。</p>
+          </div>
+          <button id="defaults" class="pill"><span data-icon="restart"></span><span data-en="Reset methods">恢复任务默认值</span></button>
+        </div>
+        <div class="task-choices" id="taskbar" role="group" aria-label="Task"></div>
+        <div class="config-grid">
+          <div id="controls"></div>
+          <div class="editor">
+            <div class="code-top">
+              <span data-icon="file"></span><strong id="filename"></strong>
+              <button id="copy-yaml"></button>
+              <button id="download"><span data-icon="download"></span><span data-en="Download">下载</span></button>
+            </div>
+            <pre id="yaml" tabindex="0" aria-label="YAML"></pre>
+            <div class="code-bottom"><span>YAML</span><span id="line-count"></span><span id="changed"></span></div>
+          </div>
+        </div>
+        <div class="runbox">
+          <div>
+            <h3 data-en="Preview your plan locally">在本地预览实验计划</h3>
+            <p id="instruction"></p>
+            <button class="plain" id="to-guide"><span data-en="Follow the setup guide">查看安装与运行步骤</span><span data-icon="right"></span></button>
+          </div>
+          <div class="shell"><code id="command"></code><button id="copy-command" data-icon="copy"></button></div>
+        </div>
+      </section>
+      <section id="benchmark" class="chapter" aria-labelledby="benchTitle">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Interactive benchmark</span>
+            <h2 id="benchTitle" data-en="Two rounds across six tasks">六个任务，两轮公开验证</h2>
+            <p data-en="All six candidates beat their initial baselines in round one. Four did so in round two. Explore scores and resource use.">第一轮，六个任务的候选模型都超过了初始基线。第二轮，四个任务仍高于初始基线。</p>
+          </div>
+          <button id="bench-export" class="pill"><span data-icon="download"></span><span data-en="Download CSV">下载 CSV</span></button>
+        </div>
+        <div id="bench-browser"></div>
+      </section>
+      <section id="guide" class="chapter" aria-labelledby="guide-title">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Bring your own recommender</span>
+            <h2 id="guide-title" data-en="Connect your recommender">接入你的推荐算法</h2>
+            <p data-en="Run a small CPU example from end to end, or preview a built-in task with your playground settings.">用一个 CPU 小例子走通算法接入和评分，也可以沿用上方的配置，预览内置任务。</p>
+          </div>
+        </div>
+        <div id="guide-panel"></div>
+      </section>
+      <section id="publication" class="chapter" aria-labelledby="paper-title">
+        <div class="section-heading">
+          <div>
+            <span class="kicker">Paper &amp; citation</span>
+            <h2 id="paper-title" data-en="Read and cite OpenRSE">论文与引用</h2>
+          </div>
+        </div>
+        <article id="paper-card"></article>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 查看回放、工作流和配置器。 Enable JavaScript for the interactive demos.</noscript>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a href="#top" class="home"><img src="assets/logo/openrse_fox.svg" alt="">OpenRSE</a>
+      <span>An Open Framework for Recommender Systems Engineer Agents</span>
+      <a href="#top"><span data-en="Back to top">回到顶部</span><span data-icon="up"></span></a>
+    </div>
+  </footer>
+  <dialog id="paper"></dialog>
+  <dialog id="reader" aria-labelledby="reader-title"></dialog>
+  <dialog id="manual-copy"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script src="assets/step-data.js"></script>
+  <script src="assets/config-data.js"></script>
+  <script src="assets/replay-viz.js"></script>
+  <script src="assets/benchmark-data.js"></script>
+  <script src="assets/evolution.js"></script>
+  <script src="assets/methods.js"></script>
+  <script src="assets/benchmark.js"></script>
+  <script src="assets/why.js"></script>
+  <script src="assets/starter-data.js"></script>
+  <script src="assets/guide.js"></script>
+  <script src="assets/publication.js"></script>
+  <script src="assets/app.js"></script>
+</body>
 </html>

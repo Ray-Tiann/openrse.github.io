@@ -1,0 +1,145 @@
+/* Literature index. Phase colors and typography come from the workflow. */
+#method-browser{
+  min-width:0;--mb-space:24px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);background:white;box-shadow:0 8px 24px -19px #67472335
+}
+#method-browser [hidden]{display:none!important}
+.mb-phases,.mb-phases button,.mb-search,.mb-status,.mb-context,.mb-reference-label,
+.mb-related,.mb-code>div,.mb-actions{display:flex;align-items:center}
+.mb-phases{padding-inline:var(--mb-space);gap:clamp(20px,3.1vw,46px);border-bottom:1px solid var(--line);background:#fffdfb}
+.mb-all{--p:var(--ink);--t:#f7ece4}
+.mb-phases button{
+  position:relative;min-height:59px;padding:0 1px;font-size:14px;font-weight:600;gap:9px;color:var(--text)
+}
+.mb-phases button span,.mb-related button span{
+  min-width:1.7em;font:550 11px/1.5 var(--mono);color:var(--p);border-radius:5px;background:var(--t);padding:1px 6px
+}
+.mb-phases button[aria-pressed=true],.mb-phases button:hover{color:var(--p)}
+.mb-phases button[aria-pressed=true] span{background:var(--p);color:white}
+.mb-phases button[aria-pressed=true]::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--p);border-radius:3px 3px 0 0
+}
+.mb-tools{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,.98fr);gap:12px;padding:20px var(--mb-space) 0}
+.mb-search{gap:10px;padding:0 12px;color:var(--text);border:1px solid #dccfc7;border-radius:9px;height:44px;min-width:0}
+.mb-search:focus-within{border-color:var(--hot);box-shadow:0 0 0 2px #ffe7d9}
+.mb-search .ico{width:17px}
+#mb-query{
+  width:100%;min-width:0;flex:1;appearance:none;-webkit-appearance:none;outline:none;
+  border:0;background:none;padding:0;line-height:1.45;color:var(--ink);font-size:14px;cursor:text
+}
+#mb-query::-webkit-search-cancel-button{appearance:none;-webkit-appearance:none}
+#mb-query::placeholder{color:#836e67;opacity:1}
+#mb-clear{border-radius:6px;width:30px;height:30px;margin-right:-6px}
+#mb-clear:hover{background:var(--paper)}
+.mb-tools .select-wrap{min-width:0}
+.mb-tools select{text-overflow:ellipsis}
+.mb-status{gap:10px;justify-content:space-between;padding:7px var(--mb-space);min-height:44px}
+#mb-count{font-size:12.5px;color:var(--text);font-variant-numeric:tabular-nums}
+#mb-reset{font-size:12.5px;color:var(--rust);min-height:30px}
+#mb-reset .ico{height:14px;width:14px}
+#mb-reset:disabled{color:var(--text);opacity:.67}
+#mb-reset:not(:disabled):hover{color:var(--hot)}
+#mb-title{margin:0 var(--mb-space) 15px;padding-left:11px;border-left:2px solid var(--hot);color:var(--text);font-size:13px;line-height:1.6}
+.mb-split{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);border-top:1px solid var(--line)}
+#mb-list{
+  position:relative;min-width:0;height:398px;overflow-y:auto;align-self:start;
+  scrollbar-width:thin;scrollbar-color:#d3c4ba transparent;padding:9px 10px
+}
+#mb-list::-webkit-scrollbar{width:6px}
+#mb-list::-webkit-scrollbar-thumb{border-radius:6px;background:#d3c4ba}
+#mb-list button{
+  width:100%;min-height:56px;padding:8px 13px;display:grid;text-align:left;
+  grid-template-columns:30px minmax(0,1fr) 16px;gap:11px;border-radius:9px;color:var(--ink)
+}
+#mb-list button:focus-visible{outline-offset:-3px}
+#mb-list button:hover{background:#faf7f4}
+#mb-list button[aria-selected=true]{background:var(--t);color:var(--p)}
+#mb-list .mb-num{font:600 12px/26px var(--mono);color:var(--p);background:var(--t);border-radius:6px;text-align:center}
+#mb-list [aria-selected=true] .mb-num{background:var(--p);color:white}
+.mb-item-text{font-size:14px;font-weight:615;line-height:1.33;min-width:0;overflow-wrap:anywhere}
+.mb-item-text small{display:block;color:var(--text);font-weight:400;font-size:12px;margin-top:3px}
+#mb-list .ico{width:15px;height:15px;color:#aa9991}
+#mb-list [aria-selected=true] .ico{color:var(--p)}
+#mb-detail{
+  display:flex;flex-direction:column;min-width:0;border-left:1px solid var(--line);
+  padding:24px clamp(24px,2.6vw,38px);background:linear-gradient(125deg,#fffcf9,#fff 64%)
+}
+.mb-context{gap:10px;color:var(--p);font-size:12.5px;font-weight:560;line-height:1.45;flex-wrap:wrap}
+.mb-context span{font-weight:670}
+.mb-context i{background:var(--b);height:13px;width:1px}
+#mb-detail h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 12px;letter-spacing:-.025em;font-size:23px;line-height:1.3;font-weight:650;margin-top:12px}
+#mb-detail h3 small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--text)}
+#mb-detail p,#mb-empty p{color:var(--text);line-height:1.65;font-size:14px;margin-top:7px;text-wrap:pretty}
+.mb-reference-label{gap:5px 12px;flex-wrap:wrap;margin:20px 0 8px;font-size:13px;font-weight:620}
+.mb-reference-label span{color:#796760;font-size:12px;font-weight:400}
+.mb-related{gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.mb-related button,.mb-related strong{
+  border:1px solid #e5d9ce;border-radius:7px;min-height:31px;gap:7px;display:inline-flex;
+  align-items:center;color:var(--ink);font-size:12.5px;font-weight:525;padding:5px 9px;background:white
+}
+.mb-related button span{padding:0 4px}
+.mb-related button[aria-pressed=true],.mb-related button:hover{background:var(--t);border-color:var(--b);color:var(--p)}
+.mb-related button[aria-pressed=true] span,.mb-related button:hover span{color:white;background:var(--p)}
+.mb-code{margin-top:auto;min-width:0;padding:8px 14px 12px;border-radius:9px;background:#f8f5f1}
+.mb-code>div{font:600 11px var(--mono);letter-spacing:.06em;color:#79665f;justify-content:space-between}
+#mb-copy{font:550 12px/1.4 "Helvetica Neue","PingFang SC",system-ui,sans-serif;letter-spacing:0;min-height:27px}
+#mb-copy .ico{height:14px;width:14px}
+.mb-code pre{margin:1px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;line-height:1.55}
+.mb-code b{color:var(--p);font-weight:600}
+.mb-actions{justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:15px}
+.mb-actions .ico{width:16px;height:16px}
+#mb-open{min-height:36px;color:var(--rust)}
+#mb-open:hover{color:var(--hot)}
+#mb-apply{font-size:13px;padding-inline:15px;min-height:37px;border-radius:9px}
+#mb-empty{border-top:1px solid var(--line);text-align:center;padding:60px 22px}
+#mb-empty button{color:var(--rust);min-height:38px;margin:8px 10px 0}
+@media(max-width:960px){
+  #method-browser{--mb-space:17px}
+  .mb-tools{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:9px}
+  .mb-split{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+  #mb-list{padding:7px}
+  #mb-list button{padding:8px 9px;gap:8px;grid-template-columns:27px minmax(0,1fr) 13px}
+  #mb-detail{padding:21px}
+  .mb-context{font-size:12px;gap:5px 8px}
+}
+@media(max-width:760px){
+  #method-browser{--mb-space:14px;border-radius:14px}
+  .mb-phases{justify-content:space-between;gap:6px}
+  .mb-phases button{flex-direction:column;gap:4px;font-size:13px;padding:0 2px;min-height:60px}
+  .mb-phases button span{font-size:10.5px}
+  .mb-tools{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:13px;gap:8px}
+  .mb-search{grid-column:1/-1;height:41px}
+  .mb-tools .select-wrap select{height:40px;padding:0 27px 0 10px}
+  .mb-tools .select-wrap .ico{top:12px;right:9px;width:14px}
+  #mb-query{font-size:16px}
+  #mb-query::placeholder{font-size:13px}
+  .mb-status{padding-block:3px;min-height:38px}
+  .mb-split{display:block}
+  #mb-list{height:146px;padding:5px 7px}
+  #mb-list button{min-height:45px;padding:5px 8px;border-radius:7px}
+  .mb-item-text{font-size:13.5px}
+  .mb-item-text small{font-size:11.5px;margin-top:1px}
+  #mb-detail{padding:16px var(--mb-space);border-left:0;border-top:1px solid var(--line)}
+  #mb-detail h3{font-size:20px;margin-top:8px}
+  #mb-detail h3 small{font-size:13px}
+  #mb-detail p{font-size:13.5px;margin-top:4px}
+  .mb-reference-label{margin-top:13px}
+  .mb-related{margin-bottom:14px}
+  .mb-related button{min-height:33px;padding:4px 8px}
+  .mb-code{padding:6px 11px 10px}
+  .mb-code pre{font-size:12px}
+  .mb-actions{margin-top:12px}
+  #mb-apply{padding-inline:12px}
+  #mb-title{font-size:12px;margin-bottom:12px}
+  #mb-empty{padding:26px 16px}
+}
+@media(max-width:380px){
+  #method-browser{--mb-space:11px}
+  .mb-phases button{font-size:12px;padding:0}
+  .mb-phases{gap:4px}
+  #mb-open,#mb-apply{font-size:12px;gap:5px}
+  #mb-apply{padding-inline:9px}
+  .mb-context{font-size:11.5px}
+  .mb-tools .select-wrap select{padding-left:8px}
+  .mb-tools .select-wrap .ico{right:7px}
+}

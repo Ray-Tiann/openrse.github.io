@@ -1,0 +1,95 @@
+.rv-loss, .rv-ranking {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 145px;
+  margin: 0;
+  color: #422f31;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-align: left;
+}
+.rv-loss { padding: 22px 42px 23px 33px; }
+.rv-loss .rv-plot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #796866;
+  font: 10.5px system-ui, sans-serif;
+}
+.rv-grid { stroke: #80615a; stroke-opacity: .14; stroke-width: 1; }
+.rv-axis { stroke: #80615a; stroke-opacity: .42; stroke-width: 1; }
+.rv-label { font-weight: 600; fill: #422f31; }
+.rv-end text { fill: #ad4521; font-size: 11px; font-weight: 600; }
+.rv-ranking {
+  container: rv-box / inline-size;
+  display: grid;
+  grid-template-rows: 23px 68px 42px;
+  gap: 6px;
+}
+.rv-prompt, .rv-metric {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.rv-prompt svg { flex: none; width: 16px; height: 16px; }
+.rv-location { margin-left: auto; font-size: 12px; font-weight: 600; color: #ad4521; }
+.rv-choices { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: clamp(2px,1cqi,7px); }
+.rv-choices .rv-rank {
+  box-sizing: border-box;
+  display: flex;
+  appearance: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+  height: 68px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #dcc6ba;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  box-shadow: none;
+  cursor: pointer;
+}
+.rv-rank > * { pointer-events: none; }
+.rv-choices .rv-rank svg { display: block; width: 72%; height: 36px; }
+.rv-rank span { color: #6e5d5b; }
+.rv-choices .rv-rank:hover { background: #f7ebe1; color: #d49470; }
+.rv-choices .rv-rank:focus-visible { outline: 2px solid #a8401b; outline-offset: 1px; }
+.rv-choices .rv-rank[aria-pressed="true"] {
+  color: #d4592b;
+  background: #fce9da;
+  border-color: #ebac87;
+}
+.rv-rank[aria-pressed="true"] span { color: #a8401b; font-weight: 750; }
+.rv-metric { border-top: 1px solid #80615a26; font-variant-numeric: tabular-nums; }
+.rv-caption { margin-right: auto; font-size: 12px; font-weight: 600; }
+.rv-caption > span { color: #796866; font-weight: 500; }
+.rv-formula { color: #796866; font-family: system-ui, sans-serif; }
+.rv-formula b, .rv-score { color: #b7461d; }
+.rv-score { font-size: 21px; line-height: 1; font-weight: 700; }
+@container rv-box (max-width: 370px) {
+  .rv-prompt { font-size: 12px; gap: 4px; }
+  .rv-metric { gap: 5px; font-size: 12px; }
+  .rv-caption { font-size: 11px; }
+  .rv-caption > span { display: block; }
+  .rv-score { font-size: 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rv-trace { animation: rv-draw .9s cubic-bezier(.3,.4,.45,1) both; }
+  .rv-end { animation: rv-fade .2s .85s both; }
+  .rv-choices .rv-rank { transition: background-color .14s, color .14s, border-color .14s; }
+}
+@keyframes rv-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes rv-fade { from { opacity: 0; } to { opacity: 1; } }
