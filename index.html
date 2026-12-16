@@ -87,11 +87,67 @@
         <div class="section-heading">
           <div>
             <span class="kicker">Why OpenRSE?</span>
-            <h2 id="why-title" data-en="How can we compare two strategies fairly?">怎么公平比较两种筛选方法？</h2>
-            <p data-en="Try changing the selector at step 04. Watch what happens when both strategies share the same input and evaluation protocol.">以第 04 步为例。切换对比方式，看看如何让两种筛选方法面对同一批提案，接受同一套评测。</p>
+            <h2 id="why-title" data-en="Why are RSE-Agent studies hard to reproduce and compare?">推荐系统 Agent 的实验为什么难以复现和比较？</h2>
           </div>
         </div>
-        <div id="why-demo"></div>
+        <div class="why-reasons">
+          <div>
+            <svg class="why-sketch" viewBox="0 0 164 60" aria-hidden="true">
+              <g class="why-before">
+                <rect x="2" y="10" width="49" height="37" rx="5"/>
+                <path d="M2 20h49M9 15h1m4 0h1M11 28h13m-13 6h19m-19 6h8"/>
+                <path d="M40 37v-5a6 6 0 0 1 12 0v5"/>
+                <rect x="36" y="36" width="20" height="16" rx="3" fill="#eee8e1"/>
+                <path d="M46 43v3"/>
+              </g>
+              <path class="why-arrow" d="M69 30h22m-6-6 6 6-6 6"/>
+              <rect x="105" y="10" width="49" height="37" rx="5" fill="#fff"/>
+              <path fill="#dceaff" d="M105 20v-5q0-5 5-5h39q5 0 5 5v5Z"/>
+              <path d="M112 15h1m4 0h1m1 13-5 5 5 5m12-10 5 5-5 5m-4-12-4 14"/>
+              <path d="M146 36v-5a6 6 0 0 1 12 0"/>
+              <rect x="142" y="36" width="20" height="16" rx="3" fill="#cbdfff"/>
+              <path d="M152 43v3"/>
+            </svg>
+            <h3 data-en="Closed-source agents">工业系统往往不开源</h3>
+            <p data-en="OpenRSE publishes agent code and task configurations so teams can rerun experiments from the same baseline.">OpenRSE 公开 Agent 源码和任务配置，其他团队也能从同一基线重跑实验。</p>
+          </div>
+          <div>
+            <svg class="why-sketch why-modules" viewBox="0 0 164 60" aria-hidden="true">
+              <g class="why-before">
+                <rect x="2" y="14" width="53" height="32" rx="5" fill="#f2ede7"/>
+                <path d="M2 23h53M9 18.5h1m4 0h1M16 34h25"/>
+                <path fill="#fff" d="M9 30h8v8H9zM24.5 30h8v8h-8zM40 30h8v8h-8z"/>
+              </g>
+              <path class="why-arrow" d="M69 30h22m-6-6 6 6-6 6"/>
+              <path d="M115 37h37"/>
+              <rect x="104" y="29" width="16" height="16" rx="3" fill="white"/>
+              <rect x="146" y="29" width="16" height="16" rx="3" fill="white"/>
+              <rect x="125" y="29" width="16" height="16" rx="3" fill="#fff8ef" stroke-dasharray="3 3"/>
+              <rect x="125" y="4" width="16" height="16" rx="3" fill="#ffc79d"/>
+              <path d="M133 20v5m-3-3 3 3 3-3m-9 28h12"/>
+            </svg>
+            <h3 data-en="Tightly coupled strategies">研究策略与流程绑定</h3>
+            <p data-en="The 13-step workflow includes 28 methods. You can swap methods at one step or combine them at supported steps.">13 步工作流内置 28 种方法，可单独替换，也可在指定步骤组合使用。</p>
+          </div>
+          <div>
+            <svg class="why-sketch why-protocols" viewBox="0 0 164 60" aria-hidden="true">
+              <g class="why-before">
+                <path d="M2 24h22M2 12v12m31 19h23m-23-17v17"/>
+                <path d="m6 19 5-5 4 2 7-8M38 38v-5m6 5V25m6 13v-8" stroke-width="2.2"/>
+                <path d="M17 46 39 12" stroke-dasharray="3 4"/>
+              </g>
+              <path class="why-arrow" d="M69 30h22m-6-6 6 6-6 6"/>
+              <path d="M106 10v37h51m-45-29h42m-42 11h42" stroke-dasharray="2 4" opacity=".55"/>
+              <path d="M106 10v37h51"/>
+              <path d="M114 47V30h8v17m6 0V16h8v31m6 0V24h8v23" fill="#bfe5d6"/>
+              <circle cx="151" cy="41" r="11" fill="#e8f8ef"/>
+              <path d="m146 41 3.5 3.5 6-7"/>
+            </svg>
+            <h3 data-en="Inconsistent evaluations">任务和指标各不相同</h3>
+            <p data-en="OpenRSE fixes the validation split and scoring rules for each of AutoRSE’s six public tasks.">沿用 AutoRSE 的 6 个公开任务，固定每个任务的验证集划分和评分规则。</p>
+          </div>
+        </div>
+        <div id="why-demo" role="group" aria-labelledby="why-example-title"></div>
       </section>
       <section id="evolution" class="chapter" aria-labelledby="evoTitle">
         <div class="section-heading">

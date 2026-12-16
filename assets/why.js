@@ -48,21 +48,27 @@
     return `<div class="why-end ${out?'why-out':'why-in'}">
       ${[0,1].map(i=>`<div class="why-endpoint">
        ${icon(out?'chart':'layers')}
-       <span>${out?tr('独立评测','Evaluation'):tr('候选集','Proposals')} ${i?'B':'A'}</span>
-       <b>${out?(i?'AUC':'NDCG@10'):(i?'Batch B':'Batch A')}</b>
+       <span>${out?tr('评测','Metric'):tr('提案集','Batch')} ${i?'B':'A'}</span>
+       ${out?`<b>${i?'AUC':'NDCG@10'}</b>`:''}
       </div>`).join('')}
       <div class="why-shared">${icon(out?'lock':'layers')}
-        <strong>${out?tr('固定协议评测','Fixed evaluation'):tr('同一批提案','Same proposals')}</strong>
+        <strong>${out?tr('固定协议','Fixed protocol'):tr('同一批提案','Same proposals')}</strong>
         <small>${out?'HSTU · NDCG@10':'SelectInput'}</small>
       </div></div>`;
   }
   function describe(){
     const {tr,icon,steps,openStep,applyMethod}=ui;
-    const method=steps[3].methods[selection];
+    const step=steps[3], method=step.methods[selection];
+    q('#why-example-title').textContent=shared
+      ?tr('只换一步，比较两种筛选策略','Compare two strategies by changing one step')
+      :tr('两套流程的结果能直接比较吗？','Can we compare results from different setups?');
+    q('.why-context').textContent=shared
+      ?tr('在 HSTU 示例中切换第 04 步的筛选方法，提案和其余 12 步保持不变。','In this HSTU example, switch the selector at step 04 while keeping the proposals and the other 12 steps fixed.')
+      :tr('这两组实验从不同的提案中挑选方案，最终采用的评测指标也不同。','Here, the selectors start with different batches of proposals and use different evaluation metrics.');
     const desc=shared
-      ?selection?tr('每个候选先按相同的小预算试跑。胜出方案再进入正式实验，短测的额外开销单独记录。','Give each candidate the same small trial budget. Advance the winner to the full experiment and track probe costs separately.')
-        :tr('模型依据研究目标、历史表现和现有证据选择方案。选中的方案直接进入正式实验，省去额外的试跑。','The model weighs the goal, past results and available evidence. The selected proposal goes straight to the full experiment without extra trials.')
-      :tr('两条流程使用不同的候选集和指标。把两组结果放在一起，很难判断差异有多少来自筛选策略。','With different proposals and scoring metrics, a difference in outcomes cannot be attributed to the selector alone.');
+      ?selection?tr('先按相同的预算上限试跑候选方案。有效得分最高的方案进入正式实验，短测开销计入总预算。','Each short trial has the same budget cap. The proposal with the best valid score advances to the full experiment. Trials count toward the total budget.')
+        :tr('模型根据研究目标、已有证据和历史表现选出一个方案，直接进入正式实验，无需试跑。','The model uses the research goal, available evidence and past results to pick a proposal for the full experiment. It skips short trials.')
+      :tr('NDCG@10 和 AUC 衡量的内容不同。即使拿到两个分数，也无法判断哪种筛选方法更好。','NDCG@10 and AUC measure different things. These scores cannot tell us which selector works better.');
     root.dataset.active=selection;
     root.classList.toggle('why-common',shared);
     all('[data-w-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.wMode===Number(shared)));
@@ -70,7 +76,7 @@
     all('.why-endpoint').forEach(e=>e.setAttribute('aria-hidden',shared));
     all('.why-shared').forEach(e=>e.setAttribute('aria-hidden',!shared));
     q('.why-caption').innerHTML=shared?
-      `<code>SelectInput</code>${icon('right')}<code class="why-key">${method.value}</code>${icon('right')}<code>Selection</code>`:
+      `<code>${step.input}</code>${icon('right')}<code class="why-key">${method.value}</code>${icon('right')}<code>${step.output}</code>`:
       `<code>NDCG@10</code><span>≠</span><code>AUC</code>`;
     q('.why-info').innerHTML=`<p>${desc}</p>
        <div>${shared?`<button id="why-step" class="plain">${tr('查看第 04 步','View step 04')}${icon('right')}</button>
@@ -85,7 +91,9 @@
   function render(ctx){
     ui=ctx;
     const {tr,icon}=ctx;
-    root.innerHTML=`<div class="why-bar"><span>${icon('compare')}${tr('提案筛选示意','Selector example')}</span>
+    root.innerHTML=`<div class="why-bar">
+      <h3 id="why-example-title"></h3>
+      <p class="why-context"></p>
       <div role="group" aria-label="${tr('对比方式','Comparison mode')}">
        <button data-w-mode="0">${tr('各自评测','Separate')}</button>
        <button data-w-mode="1">${tr('统一评测','Shared protocol')}</button>
