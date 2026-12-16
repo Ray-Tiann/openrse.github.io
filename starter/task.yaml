@@ -1,0 +1,12 @@
+scenario:
+  task_id: myrec-toy
+  adapter: myrec
+  repository: ./algorithm
+  source_mode: source
+  protocol_id: myrec-next-v1
+  metric: hit_at_1
+  direction: max
+  goal: Improve next-item Hit@1 without changing the evaluator.
+methods:
+  retrieve_knowledge: task_diagnostics
+  analyze_result: effect_analysis

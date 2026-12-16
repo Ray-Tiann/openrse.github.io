@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openrse-myrec-example"
+version = "0.1.0"
+
+[project.entry-points."openrse.task_adapters"]
+myrec = "myrec:MyAdapter"
+
+[tool.setuptools]
+py-modules = ["myrec"]

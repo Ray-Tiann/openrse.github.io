@@ -1,5 +1,66 @@
-# OpenRSE website
+# OpenRSE 项目主页
 
-Source for [openrse.github.io](https://openrse.github.io/). The site is plain HTML and SVG: edit `index.html` and publish the `main` branch from `/(root)` in the repository's GitHub Pages settings.
+[中文主页](https://openrse.github.io/) · [English](https://openrse.github.io/?lang=en) · [OpenRSE 框架](https://github.com/openrse/OpenRSE)
 
-The original vector logos supplied for the project are in `assets/logo/`. The homepage uses `openrse_fox.svg` and `openrse_wordmark_brown.svg` side by side to match the horizontal lockup. The brown wordmark is a color variant of `openrse_wordmark_dark.svg`; its letter shapes are unchanged.
+在浏览器里打开 `index.html` 即可。所有图形、样式、脚本都在本地，无需安装网站依赖。页面默认中文，英文入口为 `?lang=en`。页面不请求模型服务或提交实验。
+
+项目的原始矢量标识保存在 `assets/logo/`。首页并排展示 `openrse_fox.svg` 和 `openrse_wordmark_brown.svg`。棕色字标与 `openrse_wordmark_dark.svg` 的字形相同。
+
+## 独立访问与直达链接
+
+本目录可独立部署，打开根地址即进入 OpenRSE 论文首页。其他网站可用普通链接直达指定内容。
+
+- `index.html?lang=en&task=tiger#playground` 打开英文配置器并选中 TIGER。可选任务为 `hstu`、`tiger`、`intsr`、`wukong`、`rankmixer` 和 `onetrans`。省略任务或提供未知名称时默认选中 HSTU。
+- `index.html?step=04&lang=en#workflow` 打开英文工作流并选中第 04 步「筛选实验提案」。`step` 参数只在 `#workflow` 区域生效，编号为 `01` 至 `13`。也支持 `index.html#step-04` 形式的直接链接。
+
+## 九个交互组件
+
+- **研究回放**（`#replay`）用 7 幕介绍 HSTU 的 13 个步骤。21 秒播放结束后停留在最后一幕。点击编号切换场景，点击步骤范围跳到工作流。「论文数据」可进入六任务对比。
+- **设计动机**（`#why`）用三组插图说明开源实现、模块化工作流和统一评测如何帮助复现和比较研究策略。下方用 HSTU 演示第 04 步的模型估计与短测筛选，可切换各自评测和统一评测。统一评测示例固定了提案和其余 12 步，实际独立运行时生成的提案可能不同。示例不报告两种方法的相对优劣。「用于当前配置」只将筛选方法应用到配置器当前任务，模板会同步调整候选数和后端。
+- **双循环**（`#evolution`）切换 HSTU 两轮结果，查看模型基线和研究记忆的变化。点击六个节点，查看对应步骤与反馈路径。图形在视口外暂停，并尊重系统的减少动效偏好。
+- **工作流**（`#workflow`）按 5、5、3 步分组。点击步骤或用方向键查看接口与方法。选中任意核心方法后，可跳转到方法库。
+- **方法库**（`#methods`）按阶段、步骤和论文筛选 28 种核心方法。支持按中英文名称、配置键、论文名称搜索。复制的 YAML 片段用于核对或合并进现有配置。完整任务文件由配置器导出。
+- **配置实验**（`#playground`）从六个上游任务模板生成完整 YAML。每个任务提供 3 种生成方法、2 种筛选方法和 4 种蒸馏设置。工作流和方法库中第 3、4、12 步的 8 种单项方法可以直接应用。切换任务会载入该任务的默认设置。代码区标出手动改变的方法，运行后端、检查项和部分参数自动联动。
+- **实验结果**（`#benchmark`）选择任务查看原始分数或相对变化。在「步骤消耗」切换 token、模型调用、用时，点击环形图或步骤行可查看细节。在「任务成本」查看训练时间占比与正式检查记录。「下载 CSV」导出当前视图的所有行。
+- **接入指南**（`#guide`）支持自定义算法和内置任务两条路径。自定义任务包 `openrse-starter.zip` 含可安装的 CPU 任务适配器、算法源码和本地验证步骤。页面对三条合成样本计算 Hit@1，用于演示评分。下载的 ZIP 默认采用最常出现的商品。切换规则后，可在第 03 步单独下载当前的 `recommend.py`。内置任务的预览命令和 YAML 来自配置器，完整运行命令单独展示。
+- **论文与引用**（`#publication`）用最新 LaTeX 手稿的段落、原图及实验数据重新排成三页英文节选。支持翻页、缩放、左右键翻页、PDF 下载以及复制或下载暂用 BibTeX。所附节选没有收录早期 PDF 的旧标题与旧实验数据。
+
+## 内容来源与范围
+
+- 研究回放中的层数、代码差异和训练曲线为流程示意。单用户 NDCG 以一个目标商品为前提，采用 HSTU 的评分逻辑。
+- `assets/benchmark-data.js` 是论文弹窗、双循环演示和实验结果的公共数据源。分数来自 LaTeX 源稿第 5 节 `extensibility-20261203` 的公开验证表和 13 步成本表。两轮展示各自候选的分数，变化率相对初始基线按四位小数的表值计算。分数不用于推断回放中的具体超参数改动。双循环按框架规则说明两次得分对应的基线决策与记忆更新，未复原实验日志。
+- 步骤成本合并六个任务，嵌套短测按实际执行步骤计时。汇总占比、独占时间和总用时取原稿报告值，分项经四舍五入，合计可能有差异。正式检查的通过、未通过、出错独立于推荐指标。未展示原稿中分项与合计不一致的步骤完成次数。
+- `assets/step-data.js` 对照框架注册表、输入输出接口与论文方法分类。共享执行器和 TIGER 固定权重解码方案单独标记。论文关联按原稿分类图整理，完整文题保存在 `assets/methods.js` 中。
+- `assets/config-data.js` 源自框架的 `configs/tasks`。在已安装 OpenRSE 的环境中，将 YAML 放在仓库的 `configs/tasks/`。页面给出的 `--plan` 命令只预览计划。
+- 更换论文版本时请同步数据文件、测试、结果标题、轮次解释和协议说明。预览版与网站源码应从同一版文件生成。
+
+## 手稿定稿后
+
+- `assets/publication.js` 使用手稿的暂定集体署名，BibTeX 为草稿条目，未提供正式机构、作者个人主页、会议和 arXiv 链接。定稿后同步替换可见署名、页内说明、下载名和引文。
+- 将 `paper/preview.pdf` 和配套 `paper/page-1.jpg` 等逐页预览图同步替换。页数变化时移除多余旧图，更新阅读器的标题数组，页数超过 9 页时在打包脚本中按编号排序。
+- 如需更新自定义示例，请改 `starter/` 下的源文件并同步页面的示例输入、评分逻辑与说明。运行打包脚本刷新派生资源，无需手动填写 Base64。
+
+## 验证与部署
+
+从网站根目录执行以下命令，第二条需使用已安装 OpenRSE 依赖的 Python，并将参数替换为算法仓库根目录。
+
+```sh
+node tests/benchmark-test.cjs
+python -B tests/config-test.py /path/to/OpenRSE
+```
+
+第一条核对六任务得分、13 步消耗、检查汇总及任务顺序。第二条调用真实解析器、方法注册和计划预览函数，验证 144 种组合及六个默认方案，不进行训练。
+
+可选的 CPU 示例回归测试使用本地 pip、setuptools 和 wheel 在临时目录中安装 ZIP 里的插件。第一个 Python 负责打包，最后一个参数可以指定安装了框架依赖的解释器。省略该参数时复用同一个 Python。测试运行两条合成规则的基线，检查 Hit@1 分别等于 2/3 和 1，且模型调用次数为零。
+
+```sh
+python -B tests/starter-test.py /path/to/OpenRSE /path/to/OpenRSE/.venv/bin/python
+```
+
+在网站根目录运行以下命令重新生成示例 ZIP、文件索引、单文件预览和完整源码包。使用 Python 3 和 Node.js，无需联网。两个发行文件写入网站目录的上一级。
+
+```sh
+python3 tools/package.py
+```
+
+GitHub Pages 从 `main` 分支的根目录 `/(root)` 发布。`_config.yml` 排除开发文件，保留 `index.html`、`assets/`、`paper/` 和 `openrse-starter.zip` 的相对位置。更新页面时请核对论文版本、署名及仓库地址。
