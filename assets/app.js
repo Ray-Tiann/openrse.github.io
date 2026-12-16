@@ -7,7 +7,8 @@ const esc = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const two = n => String(n).padStart(2,'0');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const steps = window.RSESteps, config = window.RSEConfig;
-let en = new URLSearchParams(location.search).get('lang') === 'en';
+const params = new URLSearchParams(location.search);
+let en = params.get('lang') === 'en';
 const tr = (zh,eng) => en ? eng : zh;
 const glyphs = {
  github:'<path fill="currentColor" stroke="none" d="M12 .9a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.13c-3.12.68-3.78-1.33-3.78-1.33-.5-1.3-1.24-1.64-1.24-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.72-1.5-2.5-.28-5.12-1.24-5.12-5.54 0-1.23.44-2.23 1.16-3.01-.11-.29-.5-1.43.12-2.97 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.54.23 2.68.12 2.97a4.3 4.3 0 0 1 1.16 3.01c0 4.31-2.63 5.25-5.13 5.53.41.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .9Z"/>',
@@ -323,7 +324,9 @@ function framework(){
  };
 }
 // Build complete task files directly from validated templates.
-let task='hstu', values=config.defaults(task), yaml='';
+const linkedTask = (params.get('task') || '').toLowerCase();
+let task=config.tasks.some(t=>t.id===linkedTask)?linkedTask:'hstu';
+let values=config.defaults(task), yaml='';
 function selectBox(id,title,options,help,stepNo){
  return `<div class="choice-field"><label for="${id}">${stepNo?`<span>STEP ${two(stepNo)}</span>`:icon('db')}${title}</label>
  <div class="select-wrap"><select id="${id}" aria-describedby="help-${id}">${options}</select>${icon('down')}</div>
@@ -443,4 +446,21 @@ function localize(){
  window.RSEPaper.render(context);
 }
 navigation();player();framework();playground();localize();
+// Resolve numbered step links after the localized workflow has been rendered.
+function followStepLink(){
+ const code=location.hash==='#workflow' ? params.get('step') : /^#step-(\d{2})$/.exec(location.hash)?.[1];
+ if(!/^\d{2}$/.test(code))return;
+ const n=Number(code);
+ if(n<1||n>steps.length)return;
+ chooseStep(n);
+ const target=innerWidth<=760 ? document.querySelector('#lanes [data-step="'+n+'"]') :
+   innerHeight<790 ? $('inspector') : $('workflow');
+ target.scrollIntoView({behavior:'instant',block:'start'});
+}
+window.addEventListener('hashchange',followStepLink);
+// Let native fragment navigation complete before positioning the selected step.
+if(location.hash==='#workflow'&&params.has('step')){
+ window.addEventListener('pageshow',()=>setTimeout(followStepLink,0),{once:true});
+}
+followStepLink();
 })();

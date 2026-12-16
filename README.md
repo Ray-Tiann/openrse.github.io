@@ -6,6 +6,13 @@
 
 项目的原始矢量标识保存在 `assets/logo/`。首页并排展示 `openrse_fox.svg` 和 `openrse_wordmark_brown.svg`。棕色字标与 `openrse_wordmark_dark.svg` 的字形相同。
 
+## 独立访问与直达链接
+
+本目录可独立部署，打开根地址即进入 OpenRSE 论文首页。其他网站可用普通链接直达指定内容。
+
+- `index.html?lang=en&task=tiger#playground` 打开英文配置器并选中 TIGER。可选任务为 `hstu`、`tiger`、`intsr`、`wukong`、`rankmixer` 和 `onetrans`。省略任务或提供未知名称时默认选中 HSTU。
+- `index.html?step=04&lang=en#workflow` 打开英文工作流并选中第 04 步「筛选实验提案」。`step` 参数只在 `#workflow` 区域生效，编号为 `01` 至 `13`。也支持 `index.html#step-04` 形式的直接链接。
+
 ## 九个交互组件
 
 - **研究回放**（`#replay`）用 7 幕介绍 HSTU 的 13 个步骤。21 秒播放结束后停留在最后一幕。点击编号切换场景，点击步骤范围跳到工作流。「论文数据」可进入六任务对比。
